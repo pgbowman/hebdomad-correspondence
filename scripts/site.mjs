@@ -53,11 +53,8 @@ createServer(async (req, res) => {
     if ((await stat(file)).isDirectory()) file = join(file, 'index.html')
     const body = await readFile(file)
     const hashed = file.startsWith(join(root, 'assets') + sep)
-    const path = new URL(req.url, 'http://x').pathname
     res.writeHead(200, {
       ...secure,
-      // Only the front page may be listed by search engines.
-      ...(path === '/' || path === '/og.png' || path === '/robots.txt' ? {} : { 'x-robots-tag': 'noindex' }),
       'content-type': types[extname(file)] ?? 'application/octet-stream',
       // no-transform stops Cloudflare rewriting pages, which is how it would add its analytics script.
       'cache-control': hashed ? 'public, max-age=31536000, immutable, no-transform' : 'no-cache, no-transform',

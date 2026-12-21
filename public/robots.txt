@@ -1,4 +1,4 @@
-# The front page may be listed. The working pages carry a noindex mark,
-# and what a link holds comes after the # and is never sent to any server.
+# Every page may be listed. What a link holds comes after the # and is
+# never sent to a search engine or to any server.
 User-agent: *
 Allow: /
