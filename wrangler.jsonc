@@ -1,11 +1,10 @@
 // Hosting on Cloudflare: the built files in dist/ are served as they are.
 // There is no server code. "npm run build" then "npx wrangler deploy".
+// The site's own addresses are attached in the Cloudflare dashboard.
 {
   "name": "hebdomad-correspondence",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist" },
-  "routes": [
-    { "pattern": "7.hebdomad.io", "custom_domain": true },
-    { "pattern": "seven.hebdomad.io", "custom_domain": true }
-  ]
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./dist" }
 }
