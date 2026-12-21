@@ -21,7 +21,6 @@ const secure = {
   'x-frame-options': 'DENY',
   'permissions-policy': 'camera=(), microphone=(), geolocation=(), interest-cohort=()',
   'cross-origin-opener-policy': 'same-origin',
-  'x-robots-tag': 'noindex',
 }
 
 // ---- visit log: one line per page opened (not per font or script) ----
@@ -54,8 +53,11 @@ createServer(async (req, res) => {
     if ((await stat(file)).isDirectory()) file = join(file, 'index.html')
     const body = await readFile(file)
     const hashed = file.startsWith(join(root, 'assets') + sep)
+    const path = new URL(req.url, 'http://x').pathname
     res.writeHead(200, {
       ...secure,
+      // Only the front page may be listed by search engines.
+      ...(path === '/' || path === '/og.png' || path === '/robots.txt' ? {} : { 'x-robots-tag': 'noindex' }),
       'content-type': types[extname(file)] ?? 'application/octet-stream',
       // no-transform stops Cloudflare rewriting pages, which is how it would add its analytics script.
       'cache-control': hashed ? 'public, max-age=31536000, immutable, no-transform' : 'no-cache, no-transform',
@@ -63,7 +65,7 @@ createServer(async (req, res) => {
     res.end(req.method === 'HEAD' ? undefined : body)
     if (req.method === 'GET' && extname(file) === '.html') logVisit(req, new URL(req.url, 'http://x').pathname)
   } catch {
-    res.writeHead(404, { ...secure, 'content-type': 'text/plain; charset=utf-8' })
+    res.writeHead(404, { ...secure, 'x-robots-tag': 'noindex', 'content-type': 'text/plain; charset=utf-8' })
     res.end('Not found')
   }
 }).listen(port, '127.0.0.1', () => console.log(`serving dist at http://127.0.0.1:${port}`))

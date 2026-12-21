@@ -3,6 +3,7 @@ import { deflateSync } from 'fflate'
 import { encode } from 'cborg'
 import { sha256 } from '@noble/hashes/sha2.js'
 import {
+  tidyLink,
   combine, computeId, countWords, createContribution, createPeriod, createSuccessor, dayOf, decodeLink,
   encodeLink, HebError, inspect, lastDate, LIMITS, linkOrder, statusOf, toB64url, toSet, union, WORD_LIMITS,
   DICTIONARY_V1, FORMS, type Rec, type RecordSet,
@@ -210,6 +211,32 @@ describe('links', () => {
       const swapped = p.slice(0, i) + (p[i] === 'A' ? 'B' : 'A') + p.slice(i + 1)
       expect(code(() => decodeLink(swapped)), `changed at ${i}`).toBe('damaged')
     }
+  })
+  it('reads a link that was roughed up on the way', () => {
+    const p = encodeLink(all)
+    const url = 'https://7.hebdomad.io/h/#' + p
+    const cases: Record<string, string> = {
+      'full stop after': url + '.',
+      'bracket after': '(' + url + ')',
+      'comma after': url + ', thanks',
+      'angle brackets': '<' + url + '>',
+      'tracking text after': url + '?utm_source=mail',
+      'more tracking text': url + '&fbclid=abc',
+      'encoded hash sign': url.replace('#', '%23'),
+      'wrapped lines': url.replace(/(.{76})/g, '$1\n'),
+      'wrapped lines, then words': url.replace(/(.{76})/g, '$1\r\n') + '\nThanks\nTobias',
+      'mail soft breaks': url.replace(/(.{75})/g, '$1=\n'),
+      'quoted in a reply': '> ' + url.replace(/(.{72})/g, '$1\n> '),
+      'a stray space': url.slice(0, 600) + ' ' + url.slice(600),
+      'spaces as %20': url.slice(0, 600) + '%20' + url.slice(600),
+    }
+    for (const [name, text] of Object.entries(cases)) {
+      expect(ids(decodeLink(text).records), name).toEqual(ids(all))
+      expect(tidyLink(text), name).toBe(p)
+    }
+    // A cut-off link is still refused, whatever follows it.
+    expect(code(() => decodeLink(url.slice(0, -40) + '\nThanks'))).toBe('damaged')
+    expect(code(() => decodeLink(url.slice(0, -40) + '.'))).toBe('damaged')
   })
   it('names a newer version instead of guessing', () => {
     const p = encodeLink(all)

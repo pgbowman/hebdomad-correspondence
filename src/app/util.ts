@@ -1,5 +1,5 @@
 import {
-  combine, createContribution, createPeriod, dateToDays, daysToDate, decodeLink, encodeLink, HebError, localDate, toSet, union,
+  combine, createContribution, createPeriod, dateToDays, daysToDate, decodeLink, encodeLink, HebError, localDate, tidyLink, toSet, union,
   type Contribution, type Id, type Period, type Rec, type RecordSet, type Target,
 } from '../engine/index.ts'
 import { FED_CONVENOR, FED_ESSAY, FED_NOTE, FED_QUESTION, FED_REPLIER, FED_REPLIES, FED_TITLE } from '../../fixtures/federalist.ts'
@@ -38,7 +38,14 @@ export function snippet(text: string, words = 12): string {
 
 /** Every Hebdomad payload found in a block of pasted text, in order, without repeats. */
 export function extractLinks(text: string): string[] {
-  return [...new Set(text.match(/[A-Z]\d+\.[A-Za-z0-9_-]{8,}/g) ?? [])]
+  // Each link runs from its tag to the next link's tag, so one that was wrapped
+  // over several lines can be put back together. One that cannot be read is
+  // passed on as it was found, to be reported.
+  const starts = [...text.matchAll(/(?<![A-Za-z0-9_-])[A-Z]\d+\.[A-Za-z0-9_-]{8,}/g)]
+  const links = starts.map((m, i) => {
+    try { return tidyLink(text.slice(m.index, starts[i + 1]?.index)) } catch { return m[0] }
+  })
+  return [...new Set(links)]
 }
 
 export async function copyText(text: string): Promise<boolean> {

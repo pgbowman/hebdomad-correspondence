@@ -126,21 +126,66 @@ export interface Decoded {
 }
 
 /** Accepts a bare payload, a "#payload" fragment or a whole URL containing one. */
-export function decodeLink(input: string): Decoded {
+// Links get roughed up on the way: a mail program wraps them, a sentence
+// ends with a full stop, a site adds "?utm_source=…" behind them. The check
+// bytes say when a reading is whole, so the reader may try a few tidy
+// readings of what follows the tag and take the first one that checks out.
+const B64_RUN = /^[A-Za-z0-9_-]*/
+const MAX_PIECES = 400
+
+function checked(payload: string): Uint8Array | null {
+  if (payload.length < 8) return null
+  let body: Uint8Array
+  try { body = fromB64url(payload) } catch { return null }
+  if (body.length <= CHECK_BYTES) return null
+  const squeezed = body.subarray(CHECK_BYTES)
+  const check = sha256(squeezed)
+  for (let i = 0; i < CHECK_BYTES; i++) if (check[i] !== body[i]) return null
+  return squeezed
+}
+
+/** The compressed bytes of the first whole reading of `rest`, the text after the tag. */
+function wholeReading(rest: string): { payload: string; squeezed: Uint8Array } | null {
+  // "=" at a line end is a mail soft break; ">" starts a quoted line.
+  const pieces = rest.replace(/=\r?\n/g, '\n').split(/[\s>]+/)
+  let joined = ''
+  for (let i = 0; i < pieces.length && i < MAX_PIECES; i++) {
+    const piece = pieces[i] as string
+    const run = (B64_RUN.exec(piece) as RegExpExecArray)[0]
+    joined += run
+    if (joined.length > LIMITS.linkPayloadChars) break
+    const squeezed = checked(joined)
+    if (squeezed) return { payload: joined, squeezed }
+    if (run.length < piece.length) break // something that is not link text: the link ended here
+  }
+  return null
+}
+
+function readLink(input: string): { kind: LinkKind; payload: string; squeezed: Uint8Array } {
   let text = input.trim()
+  if (text.includes('%')) { try { text = decodeURIComponent(text) } catch { /* leave it as it came */ } }
   const hash = text.indexOf('#')
   if (hash >= 0) text = text.slice(hash + 1)
+  text = text.replace(/^[\s<("']+/, '')
   if (text === '') throw new HebError('empty')
   const m = TAG.exec(text)
   if (!m) throw new HebError('damaged', 'no tag')
-  const [, kind, version, payload] = m as unknown as [string, string, string, string]
+  const [, kind, version, rest] = m as unknown as [string, string, string, string]
   if (kind !== 'H' && kind !== 'R') throw new HebError(Number(version) > CODEC_VERSION ? 'version' : 'damaged', 'unknown kind')
   if (Number(version) !== CODEC_VERSION) throw new HebError(Number(version) > CODEC_VERSION ? 'version' : 'damaged', 'codec version')
-  if (payload.length > LIMITS.linkPayloadChars) throw new HebError('too-large', 'link length')
-  const body = fromB64url(payload)
-  if (body.length <= CHECK_BYTES) throw new HebError('damaged', 'too short')
-  const squeezed = body.subarray(CHECK_BYTES)
-  const check = sha256(squeezed)
-  for (let i = 0; i < CHECK_BYTES; i++) if (check[i] !== body[i]) throw new HebError('damaged', 'check failed')
+  if ((B64_RUN.exec(rest) as RegExpExecArray)[0].length > LIMITS.linkPayloadChars) throw new HebError('too-large', 'link length')
+  const whole = wholeReading(rest)
+  if (!whole) throw new HebError('damaged', 'check failed')
+  return { kind, ...whole }
+}
+
+/** The link as it was made, with whatever was wrapped around or into it removed. Throws if it cannot be read. */
+export function tidyLink(input: string): string {
+  const { kind, payload } = readLink(input)
+  return `${kind}${CODEC_VERSION}.${payload}`
+}
+
+export function decodeLink(input: string): Decoded {
+  const { kind, squeezed } = readLink(input)
   return { kind, records: unpackBytes(inflateCapped(squeezed)) }
 }
