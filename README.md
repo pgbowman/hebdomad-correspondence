@@ -38,11 +38,13 @@ in 1787 than to a message you can delete. Essays and responses are held to
     npm run e2e         # browser checks in Chromium and WebKit
     npm run measure     # link lengths for the sample exchange
 
-`dist/` can be hosted on any static file host. `scripts/site.mjs` is the
-small server used for the running copy. It adds security headers and keeps
-a visit log of pages opened (time, page, country, a daily-salted visitor
-mark, referring page, browser), with no addresses stored. What people write
-never reaches it.
+`dist/` can be hosted on any static file host. The running copy is on
+Cloudflare, built from this repository on every push (`wrangler.jsonc`,
+`public/_headers`). `scripts/site.mjs` is a small server for hosting it
+yourself instead. It adds the same security headers and keeps a visit log
+of pages opened (time, page, country, a daily-salted visitor mark,
+referring page, browser), with no addresses stored. What people write
+never reaches either.
 
 ## What is here
 
