@@ -1,0 +1,6 @@
+node_modules
+dist
+var/
+dist-next/
+OPS.local.md
+.DS_Store

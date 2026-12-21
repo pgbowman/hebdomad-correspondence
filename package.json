@@ -1,0 +1,38 @@
+{
+  "name": "hebdomad-correspondence",
+  "private": true,
+  "version": "0.0.1",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "typecheck": "svelte-check --threshold error",
+    "measure": "tsx scripts/measure.ts",
+    "serve": "node scripts/serve.mjs 4179",
+    "e2e": "tsx scripts/e2e.ts http://127.0.0.1:4179",
+    "visits": "node scripts/visits.mjs"
+  },
+  "dependencies": {
+    "@37signals/lexxy": "^1.0.4",
+    "@noble/hashes": "^2.5.1",
+    "cborg": "^7.0.1",
+    "fflate": "^0.8.4"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@sveltejs/ts-content-mapper": "^0.2.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/node": "^26.6.12",
+    "playwright": "^1.66.1",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
