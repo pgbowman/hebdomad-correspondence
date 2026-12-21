@@ -10,12 +10,12 @@
   const found = $derived(extractLinks(pasted)[0])
 
   const uses = [
-    ['A reading group', 'One passage a week. Replies sit beside the paragraph they answer.'],
-    ['A family decision', 'Where to move, which school, how to care for a parent. Everyone writes once, properly.'],
-    ['A real debate', 'Two people, one question. Each new week carries forward only what is still in dispute.'],
-    ['Feedback on a draft', 'Send 360 words. Get paragraph-by-paragraph responses back.'],
-    ['A class seminar', 'The teacher sends the prompt, students reply, the teacher brings the replies together.'],
-    ['A team decision', 'One page proposing it. A week of written objections. Then decide.'],
+    ['A reading group', 'One passage a week, with the replies beside the paragraph they answer.'],
+    ['A family decision', 'Where to move, which school, how to care for a parent. Everyone writes once, and properly.'],
+    ['A real debate', 'Two people and one question. Each new week carries forward only what is still in dispute.'],
+    ['Feedback on a draft', 'Send 360 words, and get the responses back paragraph by paragraph.'],
+    ['A class seminar', 'The teacher sends the prompt, the students reply, and the teacher brings the replies together.'],
+    ['A team decision', 'One page proposing it, a week of written objections, and then a decision.'],
     ['Planning a trip', 'One plan, everyone adds or objects, and next week starts from the improved plan.'],
     ['Letters between friends', 'One question a week, each week growing out of the last.'],
   ]
@@ -25,8 +25,8 @@
   <div class="banner">
     <div class="art"><Scape seed="hebdomad-home-3" low /></div>
     <div class="words">
-      <h1 class="big">One question. Seven days. Then it’s done.</h1>
-      <p class="sub">A written conversation that travels as a link. No accounts, no feed, and nobody in the middle.</p>
+      <h1 class="big">A Conversation That Ends</h1>
+      <p class="sub topics">One Question and Seven Days to Answer It. <span>*</span> A Link in Place of a Room. <span>*</span> No Accounts, and Nobody in the Middle.</p>
       <div class="row" style="margin-top:1.1rem">
         <a class="btn go" href={pathTo('create/')} onclick={() => sound.play('pick')}>Start a Hebdomad</a>
         <a class="btn" href={demoHref} onclick={() => sound.play('pick')}>Read an example from 1787</a>
@@ -35,15 +35,31 @@
   </div>
 
   <article class="letter card">
-    <p class="salute">Dear reader,</p>
+    <h2>The Thread and Its Last Day</h2>
+    <p class="topics">Why Nothing Online Is Ever Finished. <span>*</span> The Fastest Thought and the Best One. <span>*</span> Brutus and Publius in the Newspapers.</p>
     <p>
-      Most conversations online never end, and that is the trouble with them. A thread has no last day, so nobody writes
-      their best thought. They write their fastest one. A week later it is buried, and whoever owns the site decides who
-      sees it and whether it still exists.
+      Most conversations online don’t end. Perhaps that seems like a virtue. A thread stays open, and anyone can come
+      back to it. But nobody writes their best thought for a thread with no last day. They write their fastest one. And
+      a week later it has been buried anyway, under whatever came next, in a place owned by someone who decides whether
+      it still exists.
     </p>
     <p>
-      Hebdomad is a different arrangement. One person asks a question and writes a short essay, 360 words at most.
-      Everyone has seven days to answer. Then it closes.
+      In October of 1787 a writer calling himself Brutus published an essay in a New York newspaper. He argued that a
+      republic as large as the United States could not stay free. Five weeks later another writer, calling himself
+      Publius, took up the same question in another paper and came to the opposite conclusion. Neither could edit what
+      he had printed, or take it back. Perhaps that is part of why we still read them.
+    </p>
+
+    <h2>A Group of Seven</h2>
+    <p class="topics">The Word Hebdomad. <span>*</span> One Question and 360 Words. <span>*</span> A Link You Can Send Anywhere.</p>
+    <p>
+      The Greeks had a word, <i>hebdomas</i>, for a group of seven, and so for a week. Solon once divided a whole human
+      life into ten of them, seven years to each. I can’t say why seven seems the right size for so many things. But a
+      week is long enough to think about a question, and short enough that you still remember what was asked.
+    </p>
+    <p>
+      And so a Hebdomad begins with one person, one question, and a short essay of 360 words at most. Everyone has
+      seven days to answer. Then it closes.
     </p>
 
     <figure>
@@ -59,8 +75,8 @@
     </figure>
 
     <p>
-      There is nothing to join. The conversation does not live on our computers, or on anyone’s. It lives in the link
-      itself. You send that link however you already talk to people.
+      There is nothing to join. The conversation doesn’t live on our computers, or on anyone’s. It lives in the link
+      itself, every word of it packed into the address. You send that link however you already talk to people.
     </p>
 
     <figure>
@@ -71,9 +87,11 @@
       </div>
     </figure>
 
+    <h2>Replies in the Margin</h2>
+    <p class="topics">Answering a Single Paragraph. <span>*</span> Five Links Become One Page.</p>
     <p>
-      Whoever opens it sees your essay. They tap the paragraph they want to answer, or answer the whole piece, and write.
-      They get a link of their own, holding your essay and their reply, and send it back.
+      Whoever opens it sees your essay. They tap the paragraph they want to answer, or answer the whole piece, and
+      write. Then they get a link of their own, which holds your essay and their reply, and they send it back.
     </p>
 
     <figure>
@@ -89,8 +107,9 @@
     </figure>
 
     <p>
-      If five people reply, you receive five links. Paste them in, and you read one page: the essay once, with every
-      reply beside the paragraph it answers.
+      If five people reply, you receive five links. It sounds like a nuisance, and at first perhaps it is. But paste
+      them in and they become one page: the essay once, with every reply beside the paragraph it answers, the way
+      readers used to write in the margins of a borrowed book.
     </p>
 
     <figure>
@@ -105,10 +124,12 @@
       </div>
     </figure>
 
+    <h2>The Second Week</h2>
+    <p class="topics">What Is Worth Carrying Forward. <span>*</span> Nothing Lost, and Nothing to Reread.</p>
     <p>
       After seven days, if there is more to say, anyone can open the next seven. They choose which replies are worth
-      carrying forward and write a new opening. The second week links back to the first, so nothing is lost and nothing
-      has to be reread.
+      carrying forward, for not all of them will be, and they write a new opening. The second week links back to the
+      first, so nothing is lost. But nothing has to be reread, either.
     </p>
 
     <figure>
@@ -119,20 +140,21 @@
       </div>
     </figure>
 
+    <h2>What It Costs</h2>
+    <p class="topics">No Taking It Back. <span>*</span> Not a Secret. <span>*</span> What Our Server Can See.</p>
     <p>
-      You should know what this costs. A link cannot be edited or taken back, by you or by us. Anyone you send it to can
-      read it and pass it on, so it is not secret. Names are whatever people type. Write what you would be willing to
-      sign.
+      You should know what this costs. A link can’t be edited or taken back, by you or by us. Anyone you send it to can
+      read it and pass it on, so it isn’t secret. Names are whatever people type. In this sense it is closer to a
+      newspaper in 1787 than to a message you can delete. Write what you would be willing to sign.
     </p>
     <p>
-      And you should know what we can see. Our server can tell that someone opened this page. It cannot tell what they
-      read or wrote, because that part of a link never leaves your device.
+      You should also know what we can see, which is very little. Our server can tell that someone opened this page.
+      It can’t tell what they read or wrote, because that part of a link never leaves the device it was opened on.
     </p>
     <p>
-      The example below is a real argument from 1787, over whether a republic the size of the United States could
-      work. Read it, answer it if you like, or start your own.
+      The example below is the argument between Brutus and Publius, in their own words. Read it, answer it if you
+      like, or start your own.
     </p>
-    <p class="sign">Hebdomad</p>
   </article>
 
   <ul class="tiles" aria-label="What would you like to do?">
@@ -166,7 +188,7 @@
     </li>
   </ul>
 
-  <h2 class="h">What a week is good for</h2>
+  <h2 class="h">What a Week Is Good For</h2>
   <ul class="uses">
     {#each uses as [title, text] (title)}
       <li class="card"><b>{title}</b><span>{text}</span></li>
@@ -196,8 +218,13 @@
 
   .letter { max-width: 44rem; margin: 1.2rem auto 0; padding: clamp(1.4rem, 5vw, 3rem) clamp(1.2rem, 6vw, 3.4rem); font-family: var(--serif); font-size: 1.25rem; line-height: 1.62; }
   .letter > p + p, .letter > figure + p { margin-top: 1.05em; }
-  .salute { font-style: italic; }
-  .sign { font-style: italic; margin-top: 1.6em !important; }
+  .letter > .topics + p { margin-top: 0; }
+  .letter h2 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; line-height: 1.2; margin-top: 2.2rem; }
+  .letter h2:first-child { margin-top: 0; }
+  .topics { font-style: italic; color: var(--soft); }
+  .topics span { font-style: normal; padding: 0 0.15em; }
+  .letter .topics { font-size: 1.0625rem; line-height: 1.5; margin: 0.35rem 0 1rem; }
+  .words .topics { font-family: var(--serif); color: var(--ink); }
   figure { margin: 1.5rem 0; display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; align-items: start; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r); padding: 1rem 1.1rem; font-family: var(--font); }
   .step { width: 2rem; height: 2rem; border-radius: 50%; background: var(--frost); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 0.95rem; }
   figcaption { font-size: 1rem; line-height: 1.4; font-weight: 600; color: var(--soft); }

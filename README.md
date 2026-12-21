@@ -1,10 +1,14 @@
 # Hebdomad Correspondence
 
-A discussion board carried entirely by links. One person writes a short
-essay on one question and gets a link. They send the link anywhere. Others
-reply and get links of their own. Paste the links together and you read the
-whole conversation. After seven days it is done, and the next one can start
-from what was worth keeping.
+A discussion board carried entirely by links.
+
+Most conversations online don't end, and perhaps that is the trouble with
+them. Nobody writes their best thought for a thread with no last day. Here
+one person writes a short essay on one question and gets a link. They send
+it however they already talk to people. Others reply and get links of
+their own. Paste the links together and you read the whole conversation on
+one page. After seven days it closes, and the next seven can start from
+whatever was worth keeping.
 
 There is no server behind it, no accounts and no database. Everything a
 link carries sits after the `#`, which browsers do not send to a web
