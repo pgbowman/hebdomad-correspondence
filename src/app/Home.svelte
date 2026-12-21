@@ -54,7 +54,7 @@
     <p class="topics">The Word Hebdomad. <span>*</span> One Question and 360 Words. <span>*</span> A Link You Can Send Anywhere.</p>
     <p>
       The Greeks had a word, <i>hebdomas</i>, for a group of seven, and so for a week. Solon once divided a whole human
-      life into ten of them, seven years to each. I can’t say why seven seems the right size for so many things. But a
+      life into ten of them, seven years to each. We can’t say why seven seems the right size for so many things. But a
       week is long enough to think about a question, and short enough that you still remember what was asked.
     </p>
     <p>
@@ -155,6 +155,7 @@
       The example below is the argument between Brutus and Publius, in their own words. Read it, answer it if you
       like, or start your own.
     </p>
+    <p class="sign">The Management</p>
   </article>
 
   <ul class="tiles" aria-label="What would you like to do?">
@@ -221,6 +222,7 @@
   .letter > .topics + p { margin-top: 0; }
   .letter h2 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; line-height: 1.2; margin-top: 2.2rem; }
   .letter h2:first-child { margin-top: 0; }
+  .sign { font-style: italic; margin-top: 1.6em !important; }
   .topics { font-style: italic; color: var(--soft); }
   .topics span { font-style: normal; padding: 0 0.15em; }
   .letter .topics { font-size: 1.0625rem; line-height: 1.5; margin: 0.35rem 0 1rem; }

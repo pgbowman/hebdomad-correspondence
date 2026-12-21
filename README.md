@@ -19,12 +19,14 @@ This is a personal project, kept up when there is time. It was built with
 
 ![The reading room](screenshots/03-reading-room.png)
 
-## What to know before using it
+## What it costs
 
-- A link is a snapshot. Once sent, it cannot be taken back or changed.
-- Anyone who has a link can read it. Nothing here is secret.
-- Names are whatever the writer typed. Nothing is verified.
-- Essays and responses are limited to 360 words.
+A link is a snapshot. Once it has been sent it can't be changed or taken
+back, by the writer or by anyone else. Anyone who has it can read it and
+pass it on, so nothing here is secret. Names are whatever the writer
+typed, and nothing is verified. In this sense it is closer to a newspaper
+in 1787 than to a message you can delete. Essays and responses are held to
+360 words, which is perhaps the only discipline the thing imposes.
 
 ## Run it
 
