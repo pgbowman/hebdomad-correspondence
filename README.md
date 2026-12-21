@@ -125,7 +125,7 @@ example says so.
 
 ## Not done, not tested
 
-- Browser checks ran in Playwright's Chromium and WebKit, not on a real iPad or phone, and not in Firefox.
+- The automated browser checks run in Playwright's Chromium and WebKit. It has also been used by hand in Safari on an iPad. It has not been tried on a phone or in Firefox.
 - Browsers may count words slightly differently. Limits are exact when
   writing and 10% looser when reading, so a valid reply is never refused
   elsewhere; this has not been checked across real browsers.
