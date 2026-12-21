@@ -36,12 +36,16 @@
 
   <article class="letter card">
     <h2>The Thread and Its Last Day</h2>
-    <p class="topics">Why Nothing Online Is Ever Finished. <span>*</span> The Fastest Thought and the Best One. <span>*</span> Brutus and Publius in the Newspapers.</p>
+    <p class="topics">What This Is. <span>*</span> Why Nothing Online Is Ever Finished. <span>*</span> Brutus and Publius in the Newspapers.</p>
     <p>
-      Most conversations online don’t end. Perhaps that seems like a virtue. A thread stays open, and anyone can come
-      back to it. But nobody writes their best thought for a thread with no last day. They write their fastest one. And
-      a week later it has been buried anyway, under whatever came next, in a place owned by someone who decides whether
-      it still exists.
+      Hebdomad is a way to have one good conversation in writing. You ask a question and write a short essay. The
+      people you send it to have seven days to answer. Then it closes, and you have something worth keeping.
+    </p>
+    <p>
+      You have probably been in the other kind. A thread stays open, and anyone can come back to it, and perhaps that
+      seems like a virtue. But nobody writes their best thought for a thread with no last day. They write their fastest
+      one. A week later it has been buried anyway, under whatever came next, in a place owned by someone who decides
+      whether it still exists.
     </p>
     <p>
       In October of 1787 a writer calling himself Brutus published an essay in a New York newspaper. He argued that a
@@ -58,8 +62,8 @@
       week is long enough to think about a question, and short enough that you still remember what was asked.
     </p>
     <p>
-      And so a Hebdomad begins with one person, one question, and a short essay of 360 words at most. Everyone has
-      seven days to answer. Then it closes.
+      And so a Hebdomad begins with you: one question, and a short essay of 360 words at most. Everyone you send it
+      to has seven days to answer. Then it closes.
     </p>
 
     <figure>
@@ -75,8 +79,9 @@
     </figure>
 
     <p>
-      There is nothing to join. The conversation doesn’t live on our computers, or on anyone’s. It lives in the link
-      itself, every word of it packed into the address. You send that link however you already talk to people.
+      There is nothing to join, for you or for the people you write to. No account, no app, no password. The
+      conversation doesn’t live on our computers, or on anyone’s. It lives in the link itself, every word of it packed
+      into the address. You send that link however you already talk to people.
     </p>
 
     <figure>
@@ -129,7 +134,8 @@
     <p>
       After seven days, if there is more to say, anyone can open the next seven. They choose which replies are worth
       carrying forward, for not all of them will be, and they write a new opening. The second week links back to the
-      first, so nothing is lost. But nothing has to be reread, either.
+      first, so nothing is lost. But nothing has to be reread, either. You begin each week from the best of the last
+      one, and not from the bottom of a long thread.
     </p>
 
     <figure>
@@ -152,10 +158,19 @@
       It can’t tell what they read or wrote, because that part of a link never leaves the device it was opened on.
     </p>
     <p>
-      The example below is the argument between Brutus and Publius, in their own words. Read it, answer it if you
-      like, or start your own.
+      The example below is the argument between Brutus and Publius, in their own words. Read it, and answer it if you
+      like. Or ask a question of your own, and send it to the three people whose answers you would most like to read.
+      Three hundred and sixty words is not much to write.
     </p>
     <p class="sign">The Management</p>
+    <p class="ps">
+      P.S. It is free, and there is nothing to sign up for. We don’t ask for your email address, because we have
+      nowhere to keep it.
+    </p>
+    <p class="row cta">
+      <a class="btn go" href={pathTo('create/')} onclick={() => sound.play('pick')}>Start a Hebdomad</a>
+      <a class="btn" href={demoHref} onclick={() => sound.play('pick')}>Read the example from 1787</a>
+    </p>
   </article>
 
   <ul class="tiles" aria-label="What would you like to do?">
@@ -223,6 +238,8 @@
   .letter h2 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; line-height: 1.2; margin-top: 2.2rem; }
   .letter h2:first-child { margin-top: 0; }
   .sign { font-style: italic; margin-top: 1.6em !important; }
+  .ps { font-size: 0.92em; color: var(--soft); }
+  .cta { margin-top: 1.6rem !important; font-family: var(--font); font-size: 1rem; }
   .topics { font-style: italic; color: var(--soft); }
   .topics span { font-style: normal; padding: 0 0.15em; }
   .letter .topics { font-size: 1.0625rem; line-height: 1.5; margin: 0.35rem 0 1rem; }

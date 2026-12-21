@@ -1,5 +1,5 @@
-// The public static server for 7.hebdomad.io, reached only through the
-// Cloudflare tunnel. Files only: no rewrites, no uploads.
+// A small static server for hosting the built site yourself, meant to sit
+// behind a proxy. Files only: no rewrites, no uploads.
 // What people write stays after the # in their links and never arrives here,
 // so the visit log can only ever say which page was opened, not what was read.
 // Usage: node scripts/site.mjs [port]
