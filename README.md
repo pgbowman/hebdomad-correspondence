@@ -1,6 +1,6 @@
 # Hebdomad Correspondence
 
-A discussion board carried entirely by links.
+A seven-day conversation, carried in a link.
 
 Hebdomad is a way to have one good conversation in writing. You ask a
 question and write a short essay. The people you send it to have seven

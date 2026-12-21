@@ -25,8 +25,8 @@
   <div class="banner">
     <div class="art"><Scape seed="hebdomad-home-3" low /></div>
     <div class="words">
-      <h1 class="big">A Conversation That Ends</h1>
-      <p class="sub topics">One Question and Seven Days to Answer It. <span>*</span> A Link in Place of a Room. <span>*</span> No Accounts, and Nobody in the Middle.</p>
+      <h1 class="big">A Seven-Day Conversation, Carried in a Link</h1>
+      <p class="sub topics">One Question and a Short Essay. <span>*</span> A Week to Answer. <span>*</span> No Accounts, and Nobody in the Middle.</p>
       <div class="row" style="margin-top:1.1rem">
         <a class="btn go" href={pathTo('create/')} onclick={() => sound.play('pick')}>Start a Hebdomad</a>
         <a class="btn" href={demoHref} onclick={() => sound.play('pick')}>Read an example from 1787</a>
