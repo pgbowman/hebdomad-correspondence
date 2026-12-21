@@ -553,7 +553,7 @@
   .week { display: grid; grid-template-columns: repeat(7, 1fr); margin: 0.9rem 0 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
   .week li + li { border-left: 1px solid var(--line); }
   .week button { width: 100%; border: 0; background: none; display: grid; justify-items: center; padding: 0.5rem 0.2rem 0.45rem; cursor: pointer; border-bottom: 3px solid transparent; }
-  .week .d { font-size: 0.625rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
+  .week .d { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--soft); }
   .week .n { font-family: var(--serif); font-size: 1.3rem; line-height: 1.25; }
   .week .w { font-size: 0.6875rem; font-weight: 700; color: var(--soft); white-space: nowrap; }
   .week button.past { background: var(--panel-2); }
