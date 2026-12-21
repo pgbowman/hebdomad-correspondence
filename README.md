@@ -2,12 +2,15 @@
 
 A discussion board carried entirely by links.
 
-Most conversations online don't end, and perhaps that is the trouble with
-them. Nobody writes their best thought for a thread with no last day. Here
-one person writes a short essay on one question and gets a link. They send
-it however they already talk to people. Others reply and get links of
-their own. Paste the links together and you read the whole conversation on
-one page. After seven days it closes, and the next seven can start from
+Hebdomad is a way to have one good conversation in writing. You ask a
+question and write a short essay. The people you send it to have seven
+days to answer. Then it closes, and you have something worth keeping.
+
+You have probably been in the other kind. Nobody writes their best thought
+for a thread with no last day. They write their fastest one. Here you get
+a link and send it however you already talk to people. Others reply and
+get links of their own. Paste the links together and you read the whole
+conversation on one page. After seven days, the next seven can start from
 whatever was worth keeping.
 
 There is no server behind it, no accounts and no database. Everything a
@@ -18,6 +21,23 @@ This is a personal project, kept up when there is time. It was built with
 [Claude](https://claude.com/claude-code), Anthropic's coding assistant.
 
 ![The reading room](screenshots/03-reading-room.png)
+
+## What you get
+
+- One finished conversation, where a thread would have trailed off.
+- Nothing to join. No account, no app, no password, for you or for the
+  people you write to.
+- It goes wherever a link goes: email, a group chat, a forum, a newsletter.
+- Responses to a single paragraph, to another response, or to the whole
+  piece.
+- Several links, or a whole pasted message, read together as one page.
+- Links that mend themselves when a mail program wraps them or a site adds
+  text to the end.
+- Generations: continue, branch, or bring branches together into the next
+  seven days, choosing what to carry forward.
+- Optional kinds of response and tags that belong to the group.
+- Nobody in the middle. The server never receives what people write, and
+  if the site goes down and comes back, every link still works.
 
 ## What it costs
 
